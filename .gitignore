@@ -1,0 +1,12 @@
+.DS_Store
+
+# local workspace noise
+.impeccable.md
+*.code-workspace
+
+# presentation build artifacts
+outputs/presentation-html/.chrome-profile/
+outputs/presentation-html/node_modules/
+outputs/presentation-html/screenshots/
+outputs/presentation-html/rendered-pptx/
+outputs/presentation-html/contact-sheet-html.jpg
