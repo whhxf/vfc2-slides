@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kingsway VFC · Agent 时代外贸成交链路</title>
+  <title>Kingsway VFC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     /* ===========================================
        VIEWPORT FITTING: MANDATORY BASE STYLES
@@ -50,6 +53,7 @@
     @media (max-height: 600px) {
       :root { --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem); --content-gap: clamp(0.3rem, 1vw, 0.75rem); --title-size: clamp(1.1rem, 4vw, 2rem); --body-size: clamp(0.7rem, 1.2vw, 0.95rem); }
       .nav-dots, .keyboard-hint, .decorative { display: none; }
+      .bottom-note { bottom: clamp(2.4rem, 6vh, 3.2rem); font-size: clamp(.85rem, 1.2vw, 1rem); }
     }
     @media (max-height: 500px) {
       :root { --slide-padding: clamp(0.4rem, 2vw, 1rem); --title-size: clamp(1rem, 3.5vw, 1.5rem); --h2-size: clamp(0.9rem, 2.5vw, 1.25rem); --body-size: clamp(0.65rem, 1vw, 0.85rem); }
@@ -57,6 +61,9 @@
     @media (max-width: 600px) {
       :root { --title-size: clamp(1.25rem, 7vw, 2.5rem); }
       .grid { grid-template-columns: 1fr; }
+      .flow, .flow.four { grid-template-columns: 1fr; }
+      .cols-3, .cols-4, .cols-2 { grid-template-columns: 1fr; }
+      .demo-grid { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
@@ -67,44 +74,75 @@
        THEME
        =========================================== */
     :root {
-      --ink: #f7ecff;
-      --muted: #dac2f8;
-      --dim: #a98bcc;
-      --panel: rgba(36, 16, 63, 0.82);
-      --panel-strong: rgba(76, 22, 120, 0.9);
-      --panel-soft: rgba(43, 18, 76, 0.62);
-      --line: rgba(177, 116, 235, 0.38);
-      --accent: #f08bff;
-      --warm: #ffb35c;
-      --green: #98ffc7;
-      --bg-url: url("../vfc-template-assets/image1.jpeg");
-      --font-display: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --font-body: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --ink: #fafafa;
+      --muted: #888888;
+      --dim: #555555;
+      --panel: rgba(255,255,255,0.04);
+      --panel-strong: rgba(255,255,255,0.08);
+      --panel-soft: rgba(255,255,255,0.02);
+      --line: rgba(255,255,255,0.08);
+      --accent: #ff0080;
+      --brand: #5c00cb;
+      --purple: #a855f7;
+      --warm: #f5a623;
+      --green: #50e3c2;
+      --violet: #7928ca;
+      --cyan: #00dfd8;
+      --blue: #0070f3;
+      --bg-url:
+        radial-gradient(circle at 18% 18%, rgba(255,255,255,.03), transparent 28%),
+        radial-gradient(circle at 82% 78%, rgba(168,85,247,.05), transparent 26%),
+        linear-gradient(180deg, rgba(18,18,18,.98), rgba(10,10,10,1));
+      --font-display: "Inter", system-ui, -apple-system, sans-serif;
+      --font-body: "Inter", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
       --safe-left: clamp(3rem, 5vw, 4.5rem);
       --safe-right: clamp(3rem, 6vw, 5rem);
-      --top-band: clamp(4.7rem, 11vh, 5.7rem);
+      --top-band: clamp(2.2rem, 5vh, 3rem);
+      /* Vercel spacing scale (4px base) */
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 12px;
+      --space-lg: 16px;
+      --space-xl: 24px;
+      --space-2xl: 32px;
+      --space-3xl: 40px;
+      --space-4xl: 48px;
+      --space-5xl: 64px;
+      --space-6xl: 96px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: #14001f;
+      background: #0a0a0a;
       color: var(--ink);
       font-family: var(--font-body);
       text-rendering: geometricPrecision;
       -webkit-font-smoothing: antialiased;
     }
     .slide {
-      background-image: linear-gradient(90deg, rgba(11,0,22,.38), rgba(13,0,28,.12)), var(--bg-url);
+      background-image: linear-gradient(90deg, rgba(10,10,10,.6), rgba(10,10,10,.2)), var(--bg-url);
       background-size: cover;
       background-position: center;
+    }
+    .slide:first-of-type::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 90% 60% at 50% 0%, rgba(92,0,203,.15), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 30% 100%, rgba(121,40,202,.08), transparent 50%),
+        radial-gradient(ellipse 60% 40% at 80% 100%, rgba(255,0,128,.06), transparent 50%);
+      pointer-events: none;
+      z-index: 1;
     }
     .slide::after {
       content: "";
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 18% 48%, rgba(240,139,255,.08), transparent 34%),
-        radial-gradient(circle at 74% 75%, rgba(91,38,143,.18), transparent 35%);
+        radial-gradient(ellipse 70% 50% at 10% 25%, rgba(0,124,240,.06), transparent 50%),
+        radial-gradient(ellipse 60% 50% at 85% 75%, rgba(168,85,247,.06), transparent 50%);
       pointer-events: none;
     }
     .stage {
@@ -112,37 +150,37 @@
       z-index: 2;
       width: 100%;
       height: 100%;
-      padding: var(--top-band) var(--safe-right) clamp(2.8rem, 6vh, 4rem) var(--safe-left);
+      padding: var(--top-band) var(--safe-right) clamp(3.5rem, 8vh, 5rem) var(--safe-left);
+    }
+    .slide:not(:first-of-type) .stage {
+      padding-top: calc(var(--top-band) + 50px);
     }
     .kicker {
-      color: var(--muted);
-      font-size: clamp(.8rem, 1.3vw, 1rem);
-      font-weight: 700;
-      letter-spacing: .02em;
-      margin-bottom: clamp(.75rem, 1.5vh, 1.2rem);
+      display: none;
     }
     h1, h2 {
       font-family: var(--font-display);
-      font-weight: 800;
-      letter-spacing: 0;
+      font-weight: 600;
+      letter-spacing: -0.02em;
       line-height: 1.08;
       max-width: 980px;
     }
-    h1 { font-size: clamp(2.7rem, 5.6vw, 4.7rem); }
+    h1 { font-size: clamp(2.7rem, 5.6vw, 4.7rem); letter-spacing: -0.03em; }
     h2 { font-size: clamp(2rem, 4.1vw, 3.35rem); }
     .sub {
       color: var(--muted);
       font-size: clamp(1.05rem, 1.75vw, 1.45rem);
-      line-height: 1.55;
+      line-height: 1.5;
       max-width: 820px;
-      margin-top: clamp(1.2rem, 2.3vh, 1.7rem);
+      margin-top: clamp(var(--space-xl), 3vh, var(--space-2xl));
+      font-weight: 400;
     }
     .rule {
       width: clamp(220px, 34vw, 430px);
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), rgba(240,139,255,.05));
-      margin-top: clamp(2rem, 5vh, 3.2rem);
-      margin-bottom: clamp(1.5rem, 3vh, 2rem);
+      height: 1px;
+      background: var(--line);
+      margin-top: clamp(var(--space-2xl), 5vh, var(--space-4xl));
+      margin-bottom: clamp(var(--space-xl), 3vh, var(--space-2xl));
     }
     .footer {
       position: absolute;
@@ -151,44 +189,77 @@
       right: var(--safe-right);
       bottom: clamp(1rem, 2.5vh, 1.6rem);
       display: flex;
-      justify-content: space-between;
-      color: rgba(218,194,248,.6);
+      justify-content: flex-end;
+      color: var(--muted);
+      font-family: var(--font-mono);
       font-size: clamp(.62rem, .9vw, .78rem);
+      letter-spacing: .02em;
+      align-items: center;
+      gap: 6px;
     }
-    .lead { font-size: clamp(1.35rem, 2.4vw, 2.1rem); line-height: 1.42; font-weight: 700; }
-    .quote { font-size: clamp(1.7rem, 3.6vw, 3rem); line-height: 1.2; font-weight: 800; max-width: 980px; }
+    .brand-logo {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      display: block;
+      opacity: .9;
+    }
+    .hero-brand {
+      background: rgba(255,255,255,.92);
+      padding: 8px 12px 5px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+    .hero-brand img {
+      display: block;
+      height: 22px;
+      width: auto;
+    }
+    .stage.center-head .hero-brand {
+      margin-top: clamp(2rem, 4vh, 3rem);
+      margin-bottom: clamp(.5rem, 1vh, .8rem);
+    }
+    .lead { font-size: clamp(1.35rem, 2.4vw, 2.1rem); line-height: 1.42; font-weight: 600; }
+    .quote { font-size: clamp(1.7rem, 3.6vw, 3rem); line-height: 1.2; font-weight: 600; max-width: 980px; }
     .accent { color: var(--accent); }
     .warm { color: var(--warm); }
     .muted { color: var(--muted); }
-    .matrix { display: grid; gap: clamp(.9rem, 1.5vw, 1.1rem); }
+    .matrix { display: grid; gap: clamp(var(--space-lg), 1.5vw, var(--space-xl)); align-items: stretch; }
     .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .panel {
       background: var(--panel);
       border: 1px solid var(--line);
-      padding: clamp(1.1rem, 1.6vw, 1.45rem);
-      min-height: 120px;
+      padding: clamp(1rem, 1.5vw, var(--space-2xl));
+      border-radius: 12px;
     }
-    .panel.strong { background: var(--panel-strong); }
+    .panel.strong {
+      background: var(--panel-strong);
+      box-shadow: 0px 1px 1px rgba(0,0,0,.12), 0px 2px 2px rgba(0,0,0,.08);
+      border-color: rgba(168,85,247,.1);
+    }
     .panel.soft { background: var(--panel-soft); }
     .panel-label {
-      color: var(--accent);
-      font-size: clamp(.74rem, 1vw, .88rem);
-      font-weight: 800;
-      margin-bottom: .75rem;
+      color: rgba(250,250,250,.72);
+      font-size: clamp(.78rem, 1.05vw, .92rem);
+      font-weight: 600;
+      letter-spacing: .01em;
+      margin-bottom: var(--space-md);
     }
     .panel-title {
       font-size: clamp(1.15rem, 2vw, 1.55rem);
-      line-height: 1.28;
-      font-weight: 800;
+      line-height: 1.25;
+      font-weight: 600;
+      letter-spacing: -0.01em;
     }
     .panel-copy {
       color: var(--muted);
       font-size: clamp(.88rem, 1.18vw, 1rem);
       line-height: 1.46;
-      margin-top: .65rem;
+      margin-top: var(--space-md);
     }
-    .bullets { display: grid; gap: clamp(.8rem, 1.8vh, 1.15rem); max-width: 760px; }
+    .bullets { display: grid; gap: clamp(var(--space-lg), 2vh, var(--space-xl)); max-width: 760px; }
     .bullet {
       display: grid;
       grid-template-columns: 1.4rem 1fr;
@@ -200,77 +271,90 @@
     }
     .bullet::before {
       content: "";
-      width: .42rem;
-      height: .42rem;
-      background: var(--accent);
+      width: .36rem;
+      height: .36rem;
+      border-radius: 50%;
+      background: var(--purple);
       margin-top: .72rem;
     }
     .flow {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      align-items: center;
-      gap: clamp(1rem, 2vw, 2rem);
-      margin-top: clamp(3rem, 9vh, 5rem);
+      align-items: stretch;
+      gap: clamp(var(--space-lg), 2vw, var(--space-2xl));
+      margin-top: clamp(var(--space-5xl), 12vh, var(--space-6xl));
       max-width: 1060px;
     }
     .flow.four { grid-template-columns: repeat(4, 1fr); }
     .flow-card {
-      min-height: 150px;
       background: var(--panel);
       border: 1px solid var(--line);
-      padding: clamp(1rem, 1.4vw, 1.25rem);
+      padding: clamp(var(--space-lg), 1.5vw, var(--space-2xl));
       position: relative;
+      border-radius: 12px;
     }
     .flow-card:not(:last-child)::after {
       content: "→";
       position: absolute;
-      right: calc(-1 * clamp(1.35rem, 2.1vw, 2.2rem));
+      right: calc(-1 * clamp(var(--space-xl), 2.1vw, var(--space-2xl)));
       top: 50%;
       transform: translateY(-50%);
       color: var(--muted);
       font-size: clamp(1.3rem, 2.3vw, 2rem);
-      font-weight: 800;
+      font-weight: 600;
     }
-    .flow-card h3 { font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.2; margin-bottom: .75rem; }
-    .flow-card p { color: var(--muted); font-size: clamp(.82rem, 1.12vw, .98rem); line-height: 1.45; }
+    .flow-card h3 { font-size: clamp(1.2rem, 2vw, 1.55rem); font-weight: 600; line-height: 1.2; margin-bottom: var(--space-md); }
+    .flow-card p { color: var(--muted); font-size: clamp(.82rem, 1.12vw, .98rem); line-height: 1.5; }
+    .flow-card.strong {
+      background: var(--panel-strong);
+      box-shadow: 0px 1px 1px rgba(0,0,0,.12), 0px 2px 2px rgba(0,0,0,.08);
+      border-color: rgba(168,85,247,.1);
+    }
     .demo-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: clamp(.75rem, 1.2vw, 1rem);
-      margin-top: clamp(1.5rem, 3.4vh, 2.4rem);
+      gap: clamp(var(--space-lg), 1.2vw, var(--space-xl));
+      margin-top: clamp(var(--space-2xl), 5vh, var(--space-5xl));
       max-width: 1110px;
     }
     .demo {
-      background: linear-gradient(180deg, rgba(52,20,88,.92), rgba(29,10,55,.88));
+      background: var(--panel);
       border: 1px solid var(--line);
-      min-height: clamp(104px, 16vh, 132px);
-      padding: clamp(.85rem, 1.2vw, 1.05rem);
+      padding: clamp(var(--space-lg), 1.2vw, var(--space-xl));
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      border-radius: 12px;
     }
     .demo .tag {
       align-self: flex-start;
-      background: rgba(105, 37, 158, .82);
-      color: var(--ink);
+      background: var(--panel-strong);
+      color: var(--muted);
+      font-family: var(--font-mono);
       font-size: clamp(.55rem, .8vw, .68rem);
-      font-weight: 800;
-      padding: .25rem .5rem;
-      letter-spacing: .02em;
+      font-weight: 500;
+      padding: .15rem .45rem;
+      letter-spacing: .03em;
+      border-radius: 4px;
+      margin-bottom: var(--space-sm);
     }
-    .demo h3 { font-size: clamp(1rem, 1.55vw, 1.28rem); line-height: 1.18; }
-    .demo p { color: var(--muted); font-size: clamp(.72rem, .95vw, .86rem); line-height: 1.35; }
+    .demo h3 { font-size: clamp(1rem, 1.55vw, 1.28rem); font-weight: 600; line-height: 1.2; margin-bottom: var(--space-xs); }
+    .demo p { color: var(--muted); font-size: clamp(.72rem, .95vw, .86rem); line-height: 1.4; }
+    .demo.strong {
+      background: var(--panel-strong);
+      box-shadow: 0px 1px 1px rgba(0,0,0,.12), 0px 2px 2px rgba(0,0,0,.08);
+      border-color: rgba(168,85,247,.1);
+    }
     .video-frame {
-      background:
-        linear-gradient(135deg, rgba(240,139,255,.12), transparent 55%),
-        rgba(24, 8, 48, .86);
+      background: var(--panel-strong);
       border: 1px solid var(--line);
-      min-height: clamp(220px, 43vh, 320px);
+      min-height: clamp(200px, 38vh, 280px);
       position: relative;
-      padding: clamp(1.2rem, 2vw, 1.6rem);
+      padding: clamp(var(--space-xl), 2vw, var(--space-2xl));
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
+      border-radius: 12px;
     }
     .video-frame::before {
       content: "▶";
@@ -278,69 +362,165 @@
       left: 50%;
       top: 42%;
       transform: translate(-50%, -50%);
-      width: clamp(54px, 7vw, 78px);
-      height: clamp(54px, 7vw, 78px);
-      border: 1px solid rgba(247,236,255,.35);
+      width: clamp(48px, 6vw, 64px);
+      height: clamp(48px, 6vw, 64px);
+      border: 1px solid rgba(255,255,255,.15);
       display: grid;
       place-items: center;
       color: var(--ink);
-      font-size: clamp(1.1rem, 2.2vw, 1.8rem);
-      background: rgba(76, 22, 120, .55);
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      background: rgba(255,255,255,.06);
+      border-radius: 50%;
     }
-    .video-frame .placeholder { color: var(--accent); font-weight: 800; font-size: clamp(.8rem, 1vw, .95rem); }
-    .video-frame .caption { color: var(--muted); line-height: 1.45; max-width: 75%; margin-top: .5rem; }
+    .video-frame .placeholder { color: var(--purple); font-weight: 600; font-size: clamp(.8rem, 1vw, .95rem); letter-spacing: .04em; text-transform: uppercase; margin-bottom: var(--space-sm); }
+    .video-frame .caption { color: var(--muted); line-height: 1.5; max-width: 80%; }
     .path {
       display: grid;
       grid-template-columns: 1fr auto 1fr auto 1fr;
-      gap: clamp(.8rem, 1.3vw, 1rem);
+      gap: clamp(var(--space-lg), 1.3vw, var(--space-xl));
       align-items: center;
-      margin-top: clamp(2rem, 6vh, 3.2rem);
+      margin-top: clamp(var(--space-3xl), 8vh, var(--space-5xl));
       max-width: 1060px;
     }
-    .path-arrow { color: var(--muted); font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; }
+    .path-arrow { color: var(--muted); font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 600; }
+    .journey-flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(var(--space-lg), 1.8vw, var(--space-2xl));
+      align-items: stretch;
+      margin-top: clamp(var(--space-3xl), 8vh, var(--space-6xl));
+      max-width: 1120px;
+    }
+    .journey-step {
+      position: relative;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: clamp(1rem, 1.35vw, 1.2rem);
+      display: grid;
+      gap: var(--space-sm);
+      min-height: 190px;
+    }
+    .journey-step.problem { background: var(--panel-soft); }
+    .journey-step.strong {
+      background: var(--panel-strong);
+      box-shadow: 0px 1px 1px rgba(0,0,0,.12), 0px 2px 2px rgba(0,0,0,.08);
+      border-color: rgba(168,85,247,.1);
+    }
+    .journey-step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: calc(-1 * clamp(1.2rem, 1.9vw, 1.9rem));
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: clamp(1.25rem, 2vw, 1.7rem);
+      font-weight: 600;
+    }
+    .journey-step .step-no {
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: clamp(.74rem, .92vw, .82rem);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .journey-step h3 {
+      font-size: clamp(1.08rem, 1.6vw, 1.28rem);
+      line-height: 1.2;
+      font-weight: 600;
+    }
+    .journey-step p {
+      color: var(--muted);
+      font-size: clamp(.82rem, 1vw, .92rem);
+      line-height: 1.45;
+    }
     .bottom-note {
       position: absolute;
       left: var(--safe-left);
       right: var(--safe-right);
       bottom: clamp(4.1rem, 9vh, 5rem);
-      color: var(--accent);
-      font-size: clamp(1rem, 1.55vw, 1.25rem);
-      font-weight: 800;
+      color: rgba(250,250,250,.72);
+      font-size: clamp(.95rem, 1.3vw, 1.08rem);
+      font-weight: 500;
       line-height: 1.45;
     }
     .split {
       display: grid;
-      grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
-      gap: clamp(2.2rem, 4.4vw, 4.8rem);
+      grid-template-columns: minmax(0, .7fr) minmax(0, 1.1fr);
+      gap: clamp(var(--space-2xl), 4.4vw, var(--space-5xl));
       align-items: center;
-      margin-top: clamp(2rem, 5vh, 3.6rem);
+      margin-top: clamp(var(--space-2xl), 7vh, var(--space-5xl));
     }
+    .split > * { min-width: 0; }
+    .split.reverse {
+      grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    }
+    .split.reverse > :first-child { order: 2; }
+    .split.reverse > :last-child { order: 1; }
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(280px, .72fr);
-      gap: clamp(2rem, 4vw, 4rem);
-      align-items: end;
-      margin-top: clamp(1.6rem, 4vh, 2.8rem);
-      max-width: 1120px;
+      grid-template-columns: minmax(0, 1.2fr) minmax(300px, .66fr);
+      gap: clamp(var(--space-3xl), 4.6vw, calc(var(--space-5xl) + .5rem));
+      align-items: center;
+      margin-top: clamp(var(--space-xl), 3vh, var(--space-2xl));
+      max-width: 1280px;
+    }
+    .slide:first-of-type .hero {
+      margin-top: calc(clamp(var(--space-xl), 3vh, var(--space-2xl)) + 100px);
     }
     .hero-copy {
       display: grid;
       align-content: start;
-      gap: clamp(1rem, 2vh, 1.45rem);
+      gap: clamp(var(--space-xl), 2.6vh, var(--space-2xl));
+    }
+    .hero-intro {
+      display: grid;
+      gap: clamp(var(--space-xl), 2vh, var(--space-2xl));
+      max-width: 820px;
+    }
+    .hero-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: clamp(var(--space-md), 1.2vh, var(--space-lg));
+      color: var(--muted);
+      font-size: clamp(.84rem, 1vw, .92rem);
+      font-weight: 600;
+      letter-spacing: .02em;
+    }
+    .hero-chain-step {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      white-space: nowrap;
+      border-radius: 100px;
+    }
+    .hero-chain-arrow {
+      color: var(--dim);
+      font-size: .9em;
     }
     .hero-aside {
       justify-self: end;
-      width: min(100%, 340px);
+      width: min(100%, 332px);
       display: grid;
-      gap: clamp(.9rem, 1.5vh, 1.1rem);
+      gap: clamp(.55rem, .9vh, .75rem);
+      transform: translateX(clamp(.35rem, 1.1vw, 1rem));
+    }
+    .slide:first-of-type .hero-aside {
+      opacity: 1;
+      transform: translateX(clamp(.35rem, 1.1vw, 1rem)) translateY(25px);
     }
     .portrait-card {
       position: relative;
-      background: linear-gradient(180deg, rgba(61, 22, 97, .82), rgba(25, 8, 45, .92));
-      border: 1px solid rgba(255,255,255,.14);
+      background: var(--panel);
+      border: 1px solid var(--line);
       padding: clamp(.8rem, 1.2vw, 1rem);
       overflow: hidden;
-      border-radius: 24px;
+      border-radius: 12px;
     }
     .portrait-card::after {
       content: "";
@@ -348,7 +528,7 @@
       inset: auto -12% -26% auto;
       width: 190px;
       height: 190px;
-      background: radial-gradient(circle, rgba(240,139,255,.22), transparent 68%);
+      background: radial-gradient(circle, rgba(255,0,128,.15), transparent 68%);
       pointer-events: none;
     }
     .portrait-card img {
@@ -360,44 +540,147 @@
       border-radius: 16px;
     }
     .speaker-meta {
-      background: rgba(28, 8, 54, .78);
+      background: var(--panel);
       border: 1px solid var(--line);
-      padding: clamp(1rem, 1.5vw, 1.2rem);
+      padding: clamp(var(--space-lg), 1.5vw, var(--space-xl));
       display: grid;
-      gap: .55rem;
+      gap: var(--space-sm);
+      border-radius: 12px;
     }
     .speaker-name {
-      font-size: clamp(1.3rem, 2vw, 1.7rem);
-      font-weight: 800;
+      font-size: clamp(1.05rem, 1.5vw, 1.28rem);
+      font-weight: 600;
       line-height: 1.1;
     }
     .speaker-role {
       color: var(--muted);
-      font-size: clamp(.92rem, 1.2vw, 1.02rem);
-      font-weight: 700;
+      font-size: clamp(.78rem, .95vw, .88rem);
+      font-weight: 500;
       line-height: 1.35;
     }
     .speaker-tagline {
       color: var(--ink);
-      font-size: clamp(.95rem, 1.3vw, 1.05rem);
-      line-height: 1.5;
-      font-weight: 700;
+      font-size: clamp(.82rem, .98vw, .9rem);
+      line-height: 1.35;
+      font-weight: 500;
     }
-    .speaker-note {
-      color: var(--dim);
-      font-size: clamp(.8rem, 1vw, .9rem);
-      line-height: 1.45;
+    .hero-copy h1 {
+      max-width: 18ch;
+      font-size: clamp(2.45rem, 4.28vw, 4.2rem);
+      line-height: 1.08;
+      letter-spacing: -.025em;
     }
-    .number-list { display: grid; gap: clamp(.72rem, 1.4vh, 1rem); }
+    .hero-copy .sub {
+      max-width: 700px;
+      font-size: clamp(.98rem, 1.22vw, 1.1rem);
+      line-height: 1.56;
+      margin-top: .35rem;
+    }
+    .hero-copy .rule {
+      margin-top: .95rem;
+      margin-bottom: .8rem;
+    }
+    .number-list { display: grid; gap: clamp(var(--space-md), 1.4vh, var(--space-lg)); }
     .question {
       display: grid;
       grid-template-columns: 44px 1fr;
       align-items: center;
       gap: 1rem;
       font-size: clamp(1rem, 1.55vw, 1.3rem);
-      font-weight: 700;
+      font-weight: 500;
     }
-    .question span:first-child { color: var(--accent); font-size: clamp(1.4rem, 2.5vw, 2rem); }
+    .stage.tight-list .question > span:first-child { color: var(--accent); font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1; }
+    .stage.center-head .hero-chain {
+      justify-content: center;
+    }
+    .stage.center-head .hero-intro > .hero-brand {
+      margin-left: 0;
+      margin-right: auto;
+    }
+    .stage.center-head .kicker,
+    .stage.center-head h1,
+    .stage.center-head h2,
+    .stage.center-head .sub,
+    .stage.center-head .quote {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+    .stage.center-head .rule {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .stage.center-head .flow,
+    .stage.center-head .matrix,
+    .stage.center-head .demo-grid,
+    .stage.center-head .path,
+    .stage.center-head .number-list,
+    .stage.center-head .hero,
+    .stage.center-head .split,
+    .stage.center-head .journey-flow,
+    .stage.center-head .bullets {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .stage.center-head .matrix {
+      margin-top: clamp(var(--space-3xl), 8vh, var(--space-6xl));
+      max-width: 1080px;
+    }
+    .stage.center-head .flow.four {
+      max-width: 1120px;
+    }
+    .stage.center-head .path + .panel.strong {
+      margin: clamp(var(--space-3xl), 7vh, var(--space-5xl)) auto 0;
+      max-width: 760px;
+      text-align: center;
+    }
+    .stage.tight-list .number-list {
+      margin-top: clamp(var(--space-3xl), 8vh, var(--space-5xl));
+    }
+    .stage.center-head .bottom-note {
+      left: 50%;
+      right: auto;
+      width: min(840px, calc(100% - var(--safe-left) - var(--safe-right)));
+      transform: translateX(-50%);
+      text-align: center;
+    }
+    .stage.right-head .kicker,
+    .stage.right-head h2,
+    .stage.right-head .sub {
+      margin-left: auto;
+      text-align: right;
+    }
+    .stage.right-head .sub { max-width: 760px; }
+    .stage.right-head .split,
+    .stage.right-head .matrix,
+    .stage.right-head .path {
+      margin-left: auto;
+    }
+    .stage.note-right .bottom-note {
+      left: auto;
+      right: var(--safe-right);
+      width: min(500px, 42vw);
+      text-align: right;
+    }
+    .stage.note-center .bottom-note {
+      left: 50%;
+      right: auto;
+      width: min(700px, calc(100% - var(--safe-left) - var(--safe-right)));
+      transform: translateX(-50%);
+      text-align: center;
+    }
+    .stage.tight-list .number-list {
+      max-width: 880px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .stage.tight-list .question {
+      grid-template-columns: 52px 1fr;
+      padding: clamp(var(--space-lg), 1.2vh, var(--space-xl)) clamp(var(--space-lg), 1.5vw, var(--space-xl));
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
     .reveal {
       opacity: 0;
       transform: translateY(22px);
@@ -420,10 +703,11 @@
       width: 6px;
       height: 6px;
       border: 0;
-      background: rgba(247,236,255,.32);
+      background: rgba(136,136,136,.4);
       cursor: pointer;
+      border-radius: 50%;
     }
-    .nav-dots button.active { background: var(--accent); }
+    .nav-dots button.active { background: var(--purple); }
     .progress {
       position: fixed;
       z-index: 12;
@@ -435,6 +719,54 @@
     }
     body.capture .slide { display: none; }
     body.capture .slide.active-capture { display: flex; }
+    @media (max-width: 1100px) {
+      .demo-grid { grid-template-columns: repeat(2, 1fr); }
+      .journey-flow { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .split,
+      .split.reverse,
+      .hero,
+      .demo-grid,
+      .path,
+      .journey-flow {
+        grid-template-columns: 1fr;
+      }
+      .flow { grid-template-columns: repeat(2, 1fr); }
+      .flow.four { grid-template-columns: repeat(2, 1fr); }
+      .cols-3, .cols-4 { grid-template-columns: repeat(2, 1fr); }
+      .split.reverse > :first-child,
+      .split.reverse > :last-child { order: initial; }
+      .flow-card:not(:last-child)::after { display: none; }
+      .path-arrow { display: none; }
+      .journey-step:not(:last-child)::after { display: none; }
+      .stage.right-head .kicker,
+      .stage.right-head h2,
+      .stage.right-head .sub {
+        margin-left: 0;
+        text-align: left;
+      }
+      .stage.center-head .bottom-note,
+      .stage.note-center .bottom-note,
+      .stage.note-right .bottom-note {
+        left: var(--safe-left);
+        right: var(--safe-right);
+        width: auto;
+        transform: none;
+        text-align: left;
+      }
+      .hero-aside {
+        justify-self: start;
+        width: min(100%, 360px);
+      }
+      .hero-aside-badge {
+        justify-self: start;
+      }
+      .hero-chain-step {
+        padding: var(--space-xs) var(--space-md);
+        font-size: clamp(.75rem, 1.8vw, .85rem);
+      }
+    }
   </style>
 </head>
 <body>
@@ -442,14 +774,22 @@
   <nav class="nav-dots" aria-label="Slide navigation"></nav>
 
   <section class="slide">
-    <main class="stage">
-      <div class="kicker reveal">Kingsway · VFC 分享</div>
+    <main class="stage center-head note-center">
       <div class="hero">
         <div class="hero-copy reveal">
-          <h1>Agent 时代，外贸企业如何更容易拿下订单</h1>
-          <p class="sub">AI 负责理解和判断，系统负责稳定和信任，真人负责关键成交。</p>
-          <div class="rule"></div>
-          <p class="muted">视频内容 · 信任链接 · AI 数字员工</p>
+          <div class="hero-intro">
+            <div class="hero-brand"><img src="https://cn.kingswayvideo.com/wp-content/uploads/kingsway-logo-300x54.png" alt="Kingsway" /></div>
+            <h1>Agent 时代，外贸企业<br>如何更容易拿下订单？</h1>
+            <p class="sub">先把内容、信任和筛选做好，后面业务员就更容易把单谈下来。</p>
+            <div class="rule"></div>
+          </div>
+          <div class="hero-chain">
+            <span class="hero-chain-step">内容资产</span>
+            <span class="hero-chain-arrow">→</span>
+            <span class="hero-chain-step">视频图册 / Video Catalog</span>
+            <span class="hero-chain-arrow">→</span>
+            <span class="hero-chain-step">AI 筛选询盘</span>
+          </div>
         </div>
         <aside class="hero-aside reveal">
           <div class="portrait-card">
@@ -459,260 +799,263 @@
             <div class="speaker-name">Conan</div>
             <div class="speaker-role">Kingsway COO</div>
             <div class="speaker-tagline">AI 狂魔，日消耗亿级 token</div>
-            <div class="speaker-note">从产品、内容到线索承接，持续把重复动作做成可运行的系统。</div>
           </div>
         </aside>
       </div>
-      <footer class="footer"><span>Kingsway · Agent 时代外贸成交链路</span><span>01</span></footer>
+      <footer class="footer"><img class="brand-logo" src="https://cn.kingswayvideo.com/wp-content/uploads/video-first-150x150.png" alt="" /><span>01</span></footer>
     </main>
   </section>
 
   <section class="slide">
-    <main class="stage">
-      <div class="kicker reveal">开场问题</div>
-      <h2 class="reveal">很多订单不是输在产品，而是输在成交链路断掉了</h2>
-      <div class="split">
-        <div class="bullets reveal">
-          <div class="bullet">素材没有持续变成可用内容</div>
-          <div class="bullet">客户第一次接触时没有快速建立信任</div>
-          <div class="bullet">咨询进来以后没有被及时接住和分级</div>
-          <div class="bullet">销售时间被低质量询盘消耗</div>
+    <main class="stage center-head note-center">
+      <h2 class="reveal">很多老板最难受的，不是没客户来问，而是资料发过去以后，人就没下文了</h2>
+      <div class="journey-flow reveal">
+        <div class="journey-step problem">
+          <div class="step-no">Step 1</div>
+          <h3>先发了一堆资料</h3>
+          <p>工厂视频、产品图、案例、证书其实都有，但发出去还是乱，客户一下抓不到重点。</p>
         </div>
-        <div class="panel strong reveal">
-          <div class="panel-label">今天只讲一条链路</div>
-          <div class="panel-title">内容生产 → 信任建立 → 线索承接 → 真人成交</div>
+        <div class="journey-step problem">
+          <div class="step-no">Step 2</div>
+          <h3>客户看了也没感觉</h3>
+          <p>零散视频、PDF 和官网链接都看了一点，但客户还是说不清你到底靠不靠谱。</p>
+        </div>
+        <div class="journey-step problem">
+          <div class="step-no">Step 3</div>
+          <h3>想问的时候又没人接</h3>
+          <p>客户真正想问的时候，可能已经是晚上、周末，最热的那一刻没有人接住。</p>
+        </div>
+        <div class="journey-step strong">
+          <div class="step-no">结果</div>
+          <h3>最后就像客户没兴趣</h3>
+          <p>表面看像客户没需求，其实很多时候只是前面这几步没接好。</p>
         </div>
       </div>
-      <footer class="footer"><span>Kingsway · Agent 时代外贸成交链路</span><span>02</span></footer>
+      <p class="bottom-note">很多客户不是价格没谈拢才走的，而是还没走到报价，前面就已经掉了。</p>
+      <footer class="footer"><img class="brand-logo" src="https://cn.kingswayvideo.com/wp-content/uploads/video-first-150x150.png" alt="" /><span>02</span></footer>
     </main>
   </section>
 
   <section class="slide">
-    <main class="stage">
-      <div class="kicker reveal">一个判断框架</div>
-      <h2 class="reveal">AI 落地不是会用工具，而是进入岗位和流程</h2>
+    <main class="stage center-head note-center">
+      <h2 class="reveal">这不是新鲜概念，AI 已经开始重做从获客到成交的很多环节</h2>
       <div class="flow four reveal">
-        <div class="flow-card"><h3>工具</h3><p>写文案、翻译、改邮件</p></div>
-        <div class="flow-card"><h3>助手</h3><p>辅助运营和销售做局部工作</p></div>
-        <div class="flow-card"><h3>员工</h3><p>有岗位、SOP、知识库和交接</p></div>
-        <div class="flow-card strong"><h3>系统</h3><p>内容、信任、咨询、分级串起来</p></div>
+        <div class="flow-card"><h3>Microsoft 2024</h3><p>75% 的知识工作者已经在工作里使用 AI。</p></div>
+        <div class="flow-card"><h3>McKinsey 2025</h3><p>71% 的组织已经在至少一个业务环节里使用生成式 AI。</p></div>
+        <div class="flow-card"><h3>McKinsey 2025</h3><p>销售和营销，是生成式 AI 最有经济价值的场景之一。</p></div>
+        <div class="flow-card strong"><h3>对外贸老板的意思</h3><p>内容生产、客户触达、线索筛选这些传统做法，都会被 AI 大幅提效，也会重新拉开结果差距。</p></div>
       </div>
-      <p class="bottom-note">订单增长通常发生在后两层：AI 开始承担岗位，流程开始自动运行。</p>
-      <footer class="footer"><span>Kingsway · Agent 时代外贸成交链路</span><span>03</span></footer>
+      <p class="bottom-note">所以今天讲的不是要不要用 AI，而是外贸这条路里，哪些地方已经可以因为 AI 变得更快、更稳、更有结果。</p>
+      <footer class="footer"><img class="brand-logo" src="https://cn.kingswayvideo.com/wp-content/uploads/video-first-150x150.png" alt="" /><span>03</span></footer>
     </main>
   </section>
 
   <section class="slide">
-    <main class="stage">
-      <div class="kicker reveal">AI 落地的边界</div>
-      <h2 class="reveal">该稳定的时候用脚本，该理解的时候用大模型</h2>
-      <p class="sub reveal">这不是为了省钱，而是为了让结果更确定、更有效。</p>
-      <div class="matrix cols-3" style="margin-top: clamp(2rem, 6vh, 3rem); max-width: 1080px;">
-        <div class="panel reveal"><div class="panel-label">用大模型</div><div class="panel-title">意图判断<br>多语言理解<br>素材理解<br>创意组合<br>话术草稿</div></div>
-        <div class="panel strong reveal"><div class="panel-label">用脚本 / 系统</div><div class="panel-title">固定内容链接<br>资料下载<br>标签索引<br>证书展示<br>稳定交付</div></div>
-        <div class="panel reveal"><div class="panel-label">用真人</div><div class="panel-title">报价谈判<br>复杂判断<br>关键承诺<br>长期关系<br>最终成交</div></div>
+    <main class="stage center-head note-center">
+      <h2 class="reveal">但 AI 很强，不代表大家就能用好，真正难的是怎么让它既有创造力，又别乱来</h2>
+      <p class="sub reveal">稳定性和创造力背后都有幻觉，只是占比不同。边界立不住，AI 就很难真的帮你把业务做好。</p>
+      <div class="matrix cols-3">
+        <div class="panel reveal"><div class="panel-label">创造力这一侧</div><div class="panel-title">会想脚本<br>会拆镜头<br>会做表达<br>会出变体</div></div>
+        <div class="panel strong reveal"><div class="panel-label">稳定性这一侧</div><div class="panel-title">懂产品<br>懂行业<br>懂公司边界<br>懂什么能说什么不能说</div></div>
+        <div class="panel reveal"><div class="panel-label">真正难点</div><div class="panel-title">让 Agent 在业务边界里发挥创造力，而不是一会儿太飘，一会儿太死。</div></div>
       </div>
-      <footer class="footer"><span>Kingsway · Agent 时代外贸成交链路</span><span>04</span></footer>
+      <footer class="footer"><img class="brand-logo" src="https://cn.kingswayvideo.com/wp-content/uploads/video-first-150x150.png" alt="" /><span>04</span></footer>
     </main>
   </section>
 
   <section class="slide">
-    <main class="stage">
-      <div class="kicker reveal">产品逻辑</div>
-      <h2 class="reveal">Kingsway 做的是组合链路，不是一个万能机器人</h2>
+    <main class="stage center-head note-center">
+      <h2 class="reveal">所以今天我只讲三段：视频内容、信任建立、客户筛选</h2>
       <div class="flow reveal">
-        <div class="flow-card"><h3>Vidmix</h3><p>把素材变成可复用内容</p></div>
-        <div class="flow-card"><h3>视频独立站</h3><p>把内容变成可转发的信任链接</p></div>
-        <div class="flow-card"><h3>AI 数字员工</h3><p>把咨询接住、追问、分级、转人工</p></div>
+        <div class="flow-card"><h3>视频内容</h3><p>先解决视频做不出来、做不稳、做不准的问题，让内容能持续产出。</p></div>
+        <div class="flow-card"><h3>信任建立</h3><p>再把做出来的内容，放进一个更轻、更能打动客户的入口里。</p></div>
+        <div class="flow-card"><h3>客户筛选</h3><p>最后在线索进来以后，先让 Agent 接住、筛掉噪音，再把真人留给真正值得跟进的人。</p></div>
       </div>
-      <p class="bottom-note">AI 不是替代一切，而是进入该进入的位置。</p>
-      <footer class="footer"><span>Kingsway · Agent 时代外贸成交链路</span><span>05</span></footer>
+      <p class="bottom-note">后面你可以直接对照自己公司，看现在到底是断在内容、断在信任，还是断在线索筛选。</p>
+      <footer class="footer"><img class="brand-logo" src="https://cn.kingswayvideo.com/wp-content/uploads/video-first-150x150.png" alt="" /><span>05</span></footer>
     </main>
   </section>
 
   <section class="slide">
-    <main class="stage">
-      <div class="kicker reveal">第一段：内容生产</div>
-      <h2 class="reveal">Vidmix 解决的不是剪辑，而是素材资产沉睡</h2>
+    <main class="stage center-head note-center">
+      <h2 class="reveal">第一种最常见的问题，不是没素材，而是视频内容做不出来，也做不稳</h2>
       <div class="split">
         <div class="bullets reveal">
-          <div class="bullet">外贸企业不缺素材，缺的是整理、切片、复用和持续输出</div>
-          <div class="bullet">AI 负责理解素材和生成组合建议</div>
-          <div class="bullet">脚本和标签体系负责稳定沉淀，让素材以后还能被找到</div>
+          <div class="bullet">很多工厂不是没有东西拍，而是不知道拍什么、怎么拍，所以一直没有稳定的视频内容。</div>
+          <div class="bullet">就算拍了很多长素材，真正有价值的片段还得靠人一点点找、一点点切，这件事本身就很费劲。</div>
+          <div class="bullet">素材越堆越多，后面越找不到；就算让 AI 帮忙做，如果它不懂你公司的上下文，做出来也容易打不准。</div>
         </div>
         <div class="video-frame reveal">
-          <div class="placeholder">主 demo 位 · 30 秒</div>
-          <div class="caption">导入素材 → 自动切片 / 转写 → 生成视频方案 / 时间线</div>
+          <div class="placeholder">Vidmix 演示位</div>
+          <div class="caption">先解决不会拍、不会剪、找不到、做不准，视频内容这件事才有可能持续跑起来。</div>
         </div>
       </div>
-      <footer class="footer"><span>Kingsway · Agent 时代外贸成交链路</span><span>06</span></footer>
+      <footer class="footer"><img class="brand-logo" src="https://cn.kingswayvideo.com/wp-content/uploads/video-first-150x150.png" alt="" /><span>06</span></footer>
     </main>
   </section>
 
   <section class="slide">
-    <main class="stage">
-      <div class="kicker reveal">Vidmix 快速证据页</div>
-      <h2 class="reveal">用一组短片证明我们在视频创作链路里做了实际实践</h2>
-      <div class="demo-grid reveal">
-        <div class="demo"><span class="tag">10 秒</span><h3>智能提取片段</h3><p>从长素材中找可用镜头</p></div>
-        <div class="demo"><span class="tag">10 秒</span><h3>爆款拆解</h3><p>拆结构、节奏、卖点和镜头逻辑</p></div>
-        <div class="demo"><span class="tag">10 秒</span><h3>脚本生成</h3><p>从目标场景生成视频脚本</p></div>
-        <div class="demo"><span class="tag">10 秒</span><h3>知识库提炼</h3><p>把产品资料沉淀成创作素材</p></div>
-        <div class="demo"><span class="tag">10 秒</span><h3>配音创建</h3><p>快速生成多语言口播</p></div>
-        <div class="demo"><span class="tag">10 秒</span><h3>商品资产</h3><p>沉淀卖点、图片和视频</p></div>
-        <div class="demo"><span class="tag">10 秒</span><h3>品牌包装</h3><p>统一品牌表达</p></div>
-        <div class="demo"><span class="tag">10 秒</span><h3>AI 素材生成</h3><p>视觉理解后自动打标签</p></div>
+    <main class="stage center-head note-center">
+      <h2 class="reveal">Vidmix 做的，不只是剪视频，而是让 AI Agent 把视频创作前后几步一起接起来</h2>
+      <div class="flow four reveal">
+        <div class="flow-card">
+          <h3>先找对片段</h3>
+          <p>长视频切片，把工厂长素材里真正有价值的镜头先提出来。</p>
+          <p style="margin-top: var(--space-md);">素材匹配，做新主题时先从历史素材里找到能用的片段。</p>
+        </div>
+        <div class="flow-card strong">
+          <h3>再把内容做出来</h3>
+          <p>脚本辅助，不会拍、不会讲时，先让 AI 帮你把拍什么、怎么拍想清楚。</p>
+          <p style="margin-top: var(--space-md);">文字生成音频，再加背景和简单转场，把内容更快做成片。</p>
+        </div>
+        <div class="flow-card">
+          <h3>再提高判断</h3>
+          <p>爆款拆解，不知道怎么拍时，先看别人为什么能打中人。</p>
+          <p style="margin-top: var(--space-md);">卖点提炼，把产品优势整理成更容易拍、也更容易讲的表达。</p>
+        </div>
+        <div class="flow-card">
+          <h3>最后越做越准</h3>
+          <p>知识库提炼，把历史素材、产品资料和过往经验喂给 AI，不再每次都从空白开始。</p>
+          <p style="margin-top: var(--space-md);">同一家公司做得越多，Agent 越懂你，后面出的内容就越准。</p>
+        </div>
       </div>
-      <p class="bottom-note">每个 demo 只需要一句话：让用户感到这是实战能力，不是功能堆砌。</p>
-      <footer class="footer"><span>Kingsway · Agent 时代外贸成交链路</span><span>07</span></footer>
+      <p class="bottom-note">重点不是多一个剪辑工具，而是让 AI Agent 真的懂你的素材、懂你的产品、懂你要做什么内容。</p>
+      <footer class="footer"><img class="brand-logo" src="https://cn.kingswayvideo.com/wp-content/uploads/video-first-150x150.png" alt="" /><span>07</span></footer>
     </main>
   </section>
 
   <section class="slide">
-    <main class="stage">
-      <div class="kicker reveal">Vidmix 的收束</div>
-      <h2 class="reveal">视频创作的终点不是成片，而是能被销售反复使用</h2>
-      <div class="split">
+    <main class="stage center-head note-center">
+      <h2 class="reveal">素材库真正的价值，不是存档，而是让下一次视频创作不用再从头来一遍</h2>
+      <div class="split reverse">
         <div class="video-frame reveal">
-          <div class="placeholder">演示位</div>
-          <div class="caption">标签体系 → 搜索素材 → 组合镜头 → 生成视频创作方案</div>
+          <div class="placeholder">素材复用演示位</div>
+          <div class="caption">历史片段、卖点资料、拍摄经验和知识库一起调出来，下一次生成新视频时就更快，也更准。</div>
         </div>
         <div class="bullets reveal">
-          <div class="bullet">短视频是输出，素材库才是资产</div>
-          <div class="bullet">AI 让素材可理解，脚本让结果可复现</div>
-          <div class="bullet">这就是“创造力”和“确定性”的分工</div>
+          <div class="bullet">下次要做工厂实力视频，不用再把所有长素材重新翻一遍，直接把对应片段调出来。</div>
+          <div class="bullet">下次要做产品卖点视频，不只是找画面，还能把以前积累的卖点、脚本和资料一起接上。</div>
+          <div class="bullet">AI 只有拿到你自己的素材和知识上下文，后面生成新视频时，才会越来越准，而不是每次都飘。</div>
         </div>
       </div>
-      <footer class="footer"><span>Kingsway · Agent 时代外贸成交链路</span><span>08</span></footer>
+      <footer class="footer"><img class="brand-logo" src="https://cn.kingswayvideo.com/wp-content/uploads/video-first-150x150.png" alt="" /><span>08</span></footer>
     </main>
   </section>
 
   <section class="slide">
-    <main class="stage">
-      <div class="kicker reveal">第二段：信任链接</div>
-      <h2 class="reveal">视频做出来以后，销售需要一个更轻的承接入口</h2>
+    <main class="stage center-head note-center">
+      <h2 class="reveal">视频做出来以后，下一步不是塞回官网，而是给客户一个更轻、更能打动人的入口</h2>
       <div class="split">
-        <div class="matrix reveal" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
-          <div class="panel soft"><div class="panel-title">官网太重，客户找不到重点</div></div>
-          <div class="panel soft"><div class="panel-title">视频太散，聊天窗口很乱</div></div>
-          <div class="panel soft"><div class="panel-title">PDF 太静态，缺少真实感</div></div>
-          <div class="panel soft"><div class="panel-title">网盘太麻烦，打开路径太长</div></div>
+        <div class="bullets reveal">
+          <div class="bullet">官网太重、改起来太慢，不适合拿来做投流测试，也不适合业务员快速发给陌生客户。</div>
+          <div class="bullet">客户第一次看你，不会慢慢研究导航栏，他只会判断你值不值得继续花时间看下去。</div>
+          <div class="bullet">所以视频做出来以后，还要有一个比官网更轻、比普通资料更有说服力的承接入口。</div>
         </div>
         <div class="panel strong reveal">
-          <div class="panel-label">一个链接</div>
-          <div class="panel-title">把视频、图册、案例、资料下载和联系入口放在一起。</div>
-          <p class="panel-copy">它不是为了 SEO，而是为了销售转发。</p>
+          <div class="panel-label">视频图册 / Video Catalog</div>
+          <div class="panel-title">它不是官网的替代品，而是一个更轻、更快、更适合说服陌生客户的入口。</div>
+          <p class="panel-copy">这一步解决的不是“有没有页面”，而是做出来的视频，怎么真正进入业务、进入获客、进入成交前的说服过程。</p>
         </div>
       </div>
-      <footer class="footer"><span>Kingsway · Agent 时代外贸成交链路</span><span>09</span></footer>
+      <footer class="footer"><img class="brand-logo" src="https://cn.kingswayvideo.com/wp-content/uploads/video-first-150x150.png" alt="" /><span>09</span></footer>
     </main>
   </section>
 
   <section class="slide">
-    <main class="stage">
-      <div class="kicker reveal">视频独立站的定位</div>
-      <h2 class="reveal">它真正承担的是客户信任链接</h2>
-      <div class="matrix reveal" style="margin-top: clamp(2rem, 6vh, 3rem); max-width: 1050px;">
-        <div class="panel"><div class="panel-label">适合</div><div class="panel-title">销售私聊 / 报价单二维码 / 展会名片 / 展台物料 / 社媒私信 / 老客户转介绍</div></div>
-        <div class="panel strong"><div class="panel-label">承载</div><div class="panel-title">视频 / 图册 / 案例 / 证书 / 下载资料 / WhatsApp 或表单入口</div></div>
-        <div class="panel"><div class="panel-label">解决</div><div class="panel-title">官网太重，视频太散，文件太碎，陌生客户没有耐心</div></div>
+    <main class="stage center-head note-center">
+      <h2 class="reveal">Video Catalog 放进这三类场景，价值最直接</h2>
+      <div class="matrix reveal">
+        <div class="panel"><div class="panel-label">社媒投流</div><div class="panel-title">把 Video Catalog 当广告落地页，改得快、试得快，不用每次都去改官网。</div></div>
+        <div class="panel strong"><div class="panel-label">业务跟进</div><div class="panel-title">业务员可以做自己的页面，一个链接就能发给陌生客户，不用东拼西凑发一堆资料。</div></div>
+        <div class="panel"><div class="panel-label">市场场景</div><div class="panel-title">报价单、名片、宣传单、展会物料都能放二维码，客户一扫码就能快速看懂公司实力、品牌和产品图册。</div></div>
       </div>
-      <p class="bottom-note">强场景：陌生 → 初步了解 → 愿意继续聊。不是熟客复购阶段。</p>
-      <footer class="footer"><span>Kingsway · Agent 时代外贸成交链路</span><span>10</span></footer>
+      <p class="bottom-note">它比官网更轻，比普通报价单更有说服力，也更容易把内容真正送到客户眼前。</p>
+      <footer class="footer"><img class="brand-logo" src="https://cn.kingswayvideo.com/wp-content/uploads/video-first-150x150.png" alt="" /><span>10</span></footer>
     </main>
   </section>
 
   <section class="slide">
-    <main class="stage">
-      <div class="kicker reveal">视频独立站 demo</div>
-      <h2 class="reveal">按一个真实使用路径播放</h2>
+    <main class="stage center-head note-center">
+      <h2 class="reveal">客户拿到这个链接以后，看到的不是一堆菜单，而是一条最短说服路径</h2>
       <div class="path reveal">
-        <div class="demo"><span class="tag">短片 1</span><h3>扫码入口</h3><p>报价单、名片或展台二维码</p></div>
+        <div class="demo"><span class="tag">第一步</span><h3>先看工厂和产品</h3><p>客户一进来，先看到最该先确认的东西。</p></div>
         <div class="path-arrow">→</div>
-        <div class="demo"><span class="tag">短片 2</span><h3>打开效果</h3><p>上下滑看公司、工厂、产品和案例视频</p></div>
+        <div class="demo"><span class="tag">第二步</span><h3>再看案例和证据</h3><p>案例、证书、图册和资料，把信任快速补上。</p></div>
         <div class="path-arrow">→</div>
-        <div class="demo"><span class="tag">短片 3</span><h3>资料下载</h3><p>图册、案例、证书、报价资料集中在一个链接里</p></div>
+        <div class="demo"><span class="tag">第三步</span><h3>最后进入联系</h3><p>下载资料、点击 WhatsApp、提交表单，进入后面的询盘承接。</p></div>
       </div>
-      <div class="panel strong reveal" style="margin-top: clamp(2rem, 5vh, 3rem); max-width: 760px;">
-        <div class="panel-label">完整录屏位</div>
-        <div class="panel-title">二维码 → 手机打开 → 滑动视频 → 下载图册 → 点击联系</div>
+      <div class="panel strong reveal">
+        <div class="panel-title">这里可以放：报价单二维码扫码演示 / 展会扫码录屏 / 手机端完整浏览路径。</div>
       </div>
-      <footer class="footer"><span>Kingsway · Agent 时代外贸成交链路</span><span>11</span></footer>
+      <footer class="footer"><img class="brand-logo" src="https://cn.kingswayvideo.com/wp-content/uploads/video-first-150x150.png" alt="" /><span>11</span></footer>
     </main>
   </section>
 
   <section class="slide">
-    <main class="stage">
-      <div class="kicker reveal">第三段：线索承接</div>
-      <h2 class="reveal">AI 数字员工不是替代销售，而是先把客户筛出来</h2>
-      <div class="split">
+    <main class="stage center-head note-center">
+      <h2 class="reveal">最后一段，是线索来了以后，如果真人接不过来，广告钱就很容易打水漂</h2>
+      <div class="split reverse">
         <div class="bullets reveal">
-          <div class="bullet">根据客户语言自动切换回复，并持续引导需求</div>
-          <div class="bullet">围绕产品和业务追问用途、数量、目标市场和预算</div>
-          <div class="bullet">自动识别 A 级客户，通知业务员或老板分配跟进</div>
-          <div class="bullet">报价、合同和关键承诺交给真人或固定规则</div>
+          <div class="bullet">特别是社媒和广告来的线索，本来就不精准，不筛选直接丢给真人，业务员很快就会被噪音拖死。</div>
+          <div class="bullet">如果第一轮没人接，或者接得慢，广告花出去的钱很容易直接白掉。</div>
+          <div class="bullet">所以这一步真正要解决的，不是“能不能自动回复”，而是能不能先筛出真实有效的客户，再转给真人。</div>
         </div>
         <div class="video-frame reveal">
-          <div class="placeholder">30 秒 demo 位</div>
-          <div class="caption">客户提问 → AI 追问 → 分级 → 老板收到接手提醒</div>
+          <div class="placeholder">AI 数字员工演示位</div>
+          <div class="caption">这里可以放：社媒线索进来以后，Agent 先承接、先追问、先筛选、再通知真人的完整录屏。</div>
         </div>
       </div>
-      <footer class="footer"><span>Kingsway · Agent 时代外贸成交链路</span><span>12</span></footer>
+      <footer class="footer"><img class="brand-logo" src="https://cn.kingswayvideo.com/wp-content/uploads/video-first-150x150.png" alt="" /><span>12</span></footer>
     </main>
   </section>
 
   <section class="slide">
-    <main class="stage">
-      <div class="kicker reveal">AI 数字员工的可信度</div>
-      <h2 class="reveal">不要只展示聊天结果，要展示它怎么被训练出来</h2>
-      <div class="matrix cols-2 reveal" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(2rem, 6vh, 3rem); max-width: 1060px;">
-        <div class="demo"><span class="tag">短片</span><h3>多语言交互</h3><p>自动识别客户语言并调整回复</p></div>
-        <div class="demo"><span class="tag">短片</span><h3>对抗训练</h3><p>模拟用户提问，裁判评分，反复修正</p></div>
-        <div class="demo"><span class="tag">截图</span><h3>知识库构建</h3><p>话术、FAQ、Playbook、链接集合成为 AI 的大脑</p></div>
-        <div class="demo"><span class="tag">截图</span><h3>客户分发</h3><p>识别 A 级客户后通知业务员或老板</p></div>
+    <main class="stage center-head note-center">
+      <h2 class="reveal">一个能上岗的 AI 数字员工，不是会聊天就够了，它得真的能干活</h2>
+      <div class="matrix cols-2 reveal">
+        <div class="demo"><span class="tag">能力 1</span><h3>发图册、发视频</h3><p>不是只会打字，而是能把该发的内容立刻发给客户。</p></div>
+        <div class="demo"><span class="tag">能力 2</span><h3>听语音、多语言</h3><p>客户发语音、换语言，它也能听懂，也能继续接住。</p></div>
+        <div class="demo"><span class="tag">能力 3</span><h3>追问和筛选</h3><p>围绕用途、数量、市场、预算这些关键问题继续往下问。</p></div>
+        <div class="demo"><span class="tag">能力 4</span><h3>通知真人跟进</h3><p>识别到高价值客户以后，第一时间把真人拉进来接手。</p></div>
       </div>
-      <p class="bottom-note">它不是固定话术机器人，而是经过训练、评分和知识库约束的岗位系统。</p>
-      <footer class="footer"><span>Kingsway · Agent 时代外贸成交链路</span><span>13</span></footer>
+      <p class="bottom-note">会对话，不等于能上岗。能不能发内容、能不能听懂、能不能筛选、能不能交接，这才决定它是不是一个真员工。</p>
+      <footer class="footer"><img class="brand-logo" src="https://cn.kingswayvideo.com/wp-content/uploads/video-first-150x150.png" alt="" /><span>13</span></footer>
     </main>
   </section>
 
   <section class="slide">
-    <main class="stage">
-      <div class="kicker reveal">最佳应用场景</div>
-      <h2 class="reveal">社媒私信转化后的第一轮承接</h2>
+    <main class="stage center-head note-center">
+      <h2 class="reveal">而真正难的，还是老问题：怎么让 Agent 懂业务、懂客户，还不乱来</h2>
       <div class="flow four reveal">
-        <div class="flow-card"><h3>社媒私信</h3><p>TikTok / Instagram / WhatsApp</p></div>
-        <div class="flow-card"><h3>Agent 自动回复</h3><p>识别语言、追问需求</p></div>
-        <div class="flow-card"><h3>客户分级</h3><p>A/B/C/D，筛出有效客户</p></div>
-        <div class="flow-card"><h3>真人接手</h3><p>继续谈判和成交</p></div>
+        <div class="flow-card"><h3>先喂业务资料</h3><p>产品、FAQ、图册、视频、历史问答，都要喂进去。</p></div>
+        <div class="flow-card"><h3>再设追问规则</h3><p>哪些问题必须问，问到什么程度算有效线索，要提前定清楚。</p></div>
+        <div class="flow-card"><h3>再设分级标准</h3><p>什么样的客户该继续追，什么样的客户该立刻转给真人，也要提前设好。</p></div>
+        <div class="flow-card"><h3>最后设交接边界</h3><p>哪些事 Agent 可以做，哪些事必须交给真人，边界不能模糊。</p></div>
       </div>
-      <p class="bottom-note">平台会变化，核心价值不变：先接住、先筛选，再让真人处理真正值得聊的客户。</p>
-      <footer class="footer"><span>Kingsway · Agent 时代外贸成交链路</span><span>14</span></footer>
+      <p class="bottom-note">做到这一步，Agent 才不是一个会聊天的壳，而是一个真正能上岗的 AI 数字员工。</p>
+      <footer class="footer"><img class="brand-logo" src="https://cn.kingswayvideo.com/wp-content/uploads/video-first-150x150.png" alt="" /><span>14</span></footer>
     </main>
   </section>
 
   <section class="slide">
-    <main class="stage">
-      <div class="kicker reveal">给听众的收获</div>
-      <h2 class="reveal">回去以后，先检查这五个问题</h2>
-      <div class="number-list reveal" style="margin-top: clamp(2rem, 6vh, 3rem);">
-        <div class="question"><span>1</span><span>有没有持续生产视频内容的机制？</span></div>
-        <div class="question"><span>2</span><span>视频有没有变成客户可反复观看的销售资产？</span></div>
-        <div class="question"><span>3</span><span>客户看完视频后，有没有最短路径联系你？</span></div>
-        <div class="question"><span>4</span><span>客户联系你后，是否能被 7x24 小时接住？</span></div>
-        <div class="question"><span>5</span><span>销售是否只把时间花在高质量客户身上？</span></div>
+    <main class="stage center-head tight-list">
+      <h2 class="reveal">所以，用好 AI 不是会对话就够了，而是三样东西要绑在一起</h2>
+      <div class="number-list reveal">
+        <div class="question"><span>1</span><span>行业认知经验：AI 要先懂你的产品、懂你的客户、懂你的行业语境。</span></div>
+        <div class="question"><span>2</span><span>判断和边界：AI 要知道一件事什么算做好，什么能做，什么不能做。</span></div>
+        <div class="question"><span>3</span><span>工程落地能力：要把知识库、流程、交接、通知这些真正做进系统里。</span></div>
       </div>
-      <footer class="footer"><span>Kingsway · Agent 时代外贸成交链路</span><span>15</span></footer>
+      <footer class="footer"><img class="brand-logo" src="https://cn.kingswayvideo.com/wp-content/uploads/video-first-150x150.png" alt="" /><span>15</span></footer>
     </main>
   </section>
 
   <section class="slide">
-    <main class="stage">
-      <div class="quote reveal">Agent 时代，外贸企业要升级的不是某一个工具，而是整条成交链路。</div>
+    <main class="stage center-head note-center">
+      <div class="quote reveal">Agent 时代，真正值钱的不是多一个聊天框，而是把视频内容、信任建立、客户筛选这三段真正跑起来。</div>
       <div class="rule reveal"></div>
-      <p class="sub reveal">用 AI 生产内容，用链接稳定传递信任，用数字员工接住线索，最后让真人只跟最值得跟的客户谈成交。</p>
-      <p class="bottom-note">下一步：体验视频独立站，登记最想让 AI 帮你解决的外贸环节。</p>
-      <footer class="footer"><span>Kingsway · Agent 时代外贸成交链路</span><span>16</span></footer>
+      <p class="sub reveal">前面让内容稳定产出，中间让客户更快建立信任，后面让线索先被筛选，真人只接值得成交的客户。</p>
+      <p class="bottom-note">你可以继续给我图、案例截图、录屏和效果对比，这套内容我可以继续帮你补成一个更能打动老板的版本。</p>
+      <footer class="footer"><img class="brand-logo" src="https://cn.kingswayvideo.com/wp-content/uploads/video-first-150x150.png" alt="" /><span>16</span></footer>
     </main>
   </section>
 
